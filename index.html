@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Colorly - Find Your Colors</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span>✿</span> colorly
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#check">Color Check</a>
+            <a href="#makeup">Makeup</a>
+            <a href="#fashion">Fashion</a>
+        </nav>
+
+        <a href="#check" class="try-button">
+            Try it
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-text">
+
+                <p class="label">
+                    ✦ PERSONAL COLOR GUIDE
+                </p>
+
+                <h1>
+                    Find colors<br>
+                    that feel like <i>you.</i>
+                </h1>
+
+                <p class="description">
+                    Cari tahu warna yang cocok untuk kamu
+                    dari foto, lalu dapatkan inspirasi makeup
+                    dan fashion yang gampang dipakai sehari-hari.
+                </p>
+
+                <a href="#check" class="primary-button">
+                    Mulai color check <span>→</span>
+                </a>
+
+                <p class="little-text">
+                    natural light · no filter · just have fun ♡
+                </p>
+
+            </div>
+
+
+            <div class="hero-art">
+
+                <div class="color-card yellow-card">
+                    BUTTER
+                </div>
+
+                <div class="color-card blue-card">
+                    SKY
+                </div>
+
+                <div class="color-card pink-card">
+                    PETAL
+                </div>
+
+                <div class="color-paper">
+
+                    <p>today's colors</p>
+
+                    <div class="paper-colors">
+                        <span class="butter"></span>
+                        <span class="sky"></span>
+                        <span class="pink"></span>
+                    </div>
+
+                    <h3>
+                        soft<br>
+                        light<br>
+                        fresh
+                    </h3>
+
+                    <span class="star">✦</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLOR CHECK -->
+        <section class="section" id="check">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="label">01 / COLOR CHECK</p>
+
+                    <h2>
+                        Let's find<br>
+                        your colors.
+                    </h2>
+                </div>
+
+                <p>
+                    Ambil foto menggunakan kamera atau
+                    pilih foto dari galeri kamu.
+                    Sebaiknya gunakan cahaya natural.
+                </p>
+
+            </div>
+
+
+            <div class="check-grid">
+
+                <!-- UPLOAD -->
+                <div class="upload-box">
+
+                    <div class="photo-box">
+
+                        <div id="emptyPhoto">
+
+                            <div class="camera-icon">
+                                ♡
+                            </div>
+
+                            <h3>
+                                Your photo
+                            </h3>
+
+                            <p>
+                                Belum ada foto
+                            </p>
+
+                        </div>
+
+                        <img id="photoPreview" alt="Foto kamu">
+
+                        <div id="scan"></div>
+
+                    </div>
+
+
+                    <div class="photo-buttons">
+
+                        <button id="cameraBtn">
+                            📷 Kamera
+                        </button>
+
+                        <button id="galleryBtn">
+                            🖼 Galeri
+                        </button>
+
+                    </div>
+
+
+                    <input
+                        type="file"
+                        id="cameraInput"
+                        accept="image/*"
+                        capture="user"
+                        hidden
+                    >
+
+                    <input
+                        type="file"
+                        id="galleryInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <p class="photo-note">
+                        Tips: gunakan foto tanpa filter,
+                        jangan terlalu gelap dan wajah terlihat jelas.
+                    </p>
+
+
+                    <button
+                        class="analyze-btn"
+                        id="analyzeBtn"
+                    >
+                        Analyze my colors →
+                    </button>
+
+                </div>
+
+
+                <!-- RESULT -->
+                <div class="result-box">
+
+                    <div id="beforeResult">
+
+                        <p class="label">
+                            02 / RESULT
+                        </p>
+
+                        <div class="result-placeholder">
+                            <span>✦</span>
+
+                            <h3>
+                                Your result<br>
+                                will appear here.
+                            </h3>
+
+                            <p>
+                                Upload foto terlebih dahulu,
+                                kemudian tekan tombol analyze.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div id="afterResult" hidden>
+
+                        <div class="result-top">
+
+                            <div>
+                                <p class="label">
+                                    YOUR COLOR
+                                </p>
+
+                                <h3 id="season">
+                                    —
+                                </h3>
+                            </div>
+
+                            <span id="temperature" class="tag">
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <p id="resultDescription" class="result-description">
+                            —
+                        </p>
+
+
+                        <div class="result-info">
+
+                            <div>
+                                <small>UNDERTONE</small>
+                                <b id="undertone">—</b>
+                            </div>
+
+                            <div>
+                                <small>VALUE</small>
+                                <b id="value">—</b>
+                            </div>
+
+                            <div>
+                                <small>VIBE</small>
+                                <b id="vibe">—</b>
+                            </div>
+
+                        </div>
+
+
+                        <p class="palette-title">
+                            recommended colors
+                        </p>
+
+                        <div id="palette" class="palette"></div>
+
+
+                        <div class="best-match">
+
+                            <span>✦</span>
+
+                            <div>
+                                <small>BEST COMBINATION</small>
+                                <p id="bestCombination">—</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAKEUP -->
+        <section class="section" id="makeup">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="label">03 / MAKEUP</p>
+
+                    <h2>
+                        Makeup that<br>
+                        matches.
+                    </h2>
+                </div>
+
+                <p id="makeupIntro">
+                    Lakukan color check untuk
+                    mendapatkan rekomendasi makeup.
+                </p>
+
+            </div>
+
+
+            <div class="makeup-layout">
+
+                <div class="makeup-vibe">
+
+                    <div id="makeupCircle"></div>
+
+                    <div>
+                        <small>YOUR MAKEUP VIBE</small>
+
+                        <h3 id="makeupVibe">
+                            —
+                        </h3>
+
+                        <p>
+                            Rekomendasi dibuat berdasarkan
+                            hasil warna dari foto kamu.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="makeup-items">
+
+                    <div class="makeup-item">
+
+                        <span>01</span>
+
+                        <div>
+                            <small>BASE</small>
+
+                            <h3 id="base">
+                                —
+                            </h3>
+
+                            <p id="baseTip">
+                                —
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="makeup-item">
+
+                        <span>02</span>
+
+                        <div>
+                            <small>BLUSH</small>
+
+                            <h3 id="blush">
+                                —
+                            </h3>
+
+                            <p id="blushTip">
+                                —
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="makeup-item">
+
+                        <span>03</span>
+
+                        <div>
+                            <small>EYES</small>
+
+                            <h3 id="eyes">
+                                —
+                            </h3>
+
+                            <p id="eyesTip">
+                                —
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="makeup-item">
+
+                        <span>04</span>
+
+                        <div>
+                            <small>LIPS</small>
+
+                            <h3 id="lips">
+                                —
+                            </h3>
+
+                            <p id="lipsTip">
+                                —
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCTS -->
+            <h3 class="sub-title">
+                Products to try
+            </h3>
+
+
+            <div class="products">
+
+                <article class="product">
+
+                    <div class="product-picture product-pink">
+                        <span>BLUSH</span>
+                    </div>
+
+                    <div class="product-content">
+
+                        <small>BLUSH</small>
+
+                        <h3 id="blushBrand">
+                            Emina Cheek Lit
+                        </h3>
+
+                        <p>
+                            Blush ringan untuk
+                            daily makeup.
+                        </p>
+
+                        <div class="price">
+                            <b id="blushPrice">
+                                ± Rp40–48K
+                            </b>
+
+                            <span>
+                                budget friendly
+                            </span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product">
+
+                    <div class="product-picture product-yellow">
+                        <span>EYES</span>
+                    </div>
+
+                    <div class="product-content">
+
+                        <small>EYESHADOW</small>
+
+                        <h3 id="eyeBrand">
+                            Wardah Colorfit Quad
+                        </h3>
+
+                        <p>
+                            Pilih shade soft brown,
+                            cream atau shimmer.
+                        </p>
+
+                        <div class="price">
+
+                            <b>
+                                ± Rp80–95K
+                            </b>
+
+                            <span>
+                                easy
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product">
+
+                    <div class="product-picture product-blue">
+                        <span>LIPS</span>
+                    </div>
+
+                    <div class="product-content">
+
+                        <small>LIP</small>
+
+                        <h3 id="lipBrand">
+                            Emina Glossy Stain
+                        </h3>
+
+                        <p>
+                            Warna bibir natural
+                            untuk sehari-hari.
+                        </p>
+
+                        <div class="price">
+
+                            <b>
+                                ± Rp50–65K
+                            </b>
+
+                            <span>
+                                everyday
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <p class="price-note">
+                *Harga merupakan perkiraan dan bisa berbeda
+                berdasarkan toko, shade dan promo.
+            </p>
+
+        </section>
+
+
+        <!-- FASHION -->
+        <section class="section" id="fashion">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="label">04 / FASHION</p>
+
+                    <h2>
+                        Colors to<br>
+                        wear.
+                    </h2>
+                </div>
+
+                <p>
+                    Bukan aturan. Cuma inspirasi warna
+                    supaya kamu lebih gampang memilih outfit.
+                </p>
+
+            </div>
+
+
+            <div class="fashion-layout">
+
+                <div class="fashion-main">
+
+                    <div class="fashion-balls">
+
+                        <span id="fashionOne"></span>
+                        <span id="fashionTwo"></span>
+                        <span id="fashionThree"></span>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>YOUR FASHION PALETTE</small>
+
+                        <h3 id="fashionTitle">
+                            Your palette is waiting.
+                        </h3>
+
+                        <p id="fashionDescription">
+                            Upload foto untuk mendapatkan
+                            rekomendasi fashion.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="fashion-options">
+
+                    <div class="fashion-option">
+
+                        <span>TOP</span>
+
+                        <i id="topColor"></i>
+
+                        <b id="topName">—</b>
+
+                    </div>
+
+
+                    <div class="fashion-option">
+
+                        <span>BOTTOM</span>
+
+                        <i id="bottomColor"></i>
+
+                        <b id="bottomName">—</b>
+
+                    </div>
+
+
+                    <div class="fashion-option">
+
+                        <span>BAG / ACCESSORY</span>
+
+                        <i id="accessoryColor"></i>
+
+                        <b id="accessoryName">—</b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fashion-tips">
+
+                <div>
+                    <span>✦</span>
+                    <b>Color pairing</b>
+                    <p id="pairing">—</p>
+                </div>
+
+                <div>
+                    <span>✦</span>
+                    <b>Easy outfit</b>
+                    <p id="outfit">—</p>
+                </div>
+
+                <div>
+                    <span>✦</span>
+                    <b>Don't overthink</b>
+                    <p id="avoid">—</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOSING -->
+        <section class="closing">
+
+            <p>one last thing ♡</p>
+
+            <h2>
+                Your colors are a guide,<br>
+                <i>not a rule.</i>
+            </h2>
+
+            <p>
+                Kalau kamu suka warna tertentu,
+                tetap pakai. Yang paling penting
+                adalah kamu nyaman dan percaya diri.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <div>
+            <b>✿ colorly</b>
+            <span>made with a little color</span>
+        </div>
+
+        <p>
+            © 2026 Colorly
+        </p>
+
+    </footer>
+
+
+    <canvas id="canvas"></canvas>
+
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
